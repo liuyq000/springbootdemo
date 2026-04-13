@@ -1,0 +1,28 @@
+spring-cloud-parent/ # 根父项目
+├── pom.xml # 统一版本管理（BOM模式）
+├── cloud-dependencies/ # 云依赖管理模块
+│ └── pom.xml # 统一管理Spring Cloud版本
+├── common-framework/ # 公共框架模块
+│ ├── pom.xml
+│ └── src/main/java/com/cloud/common/ # 公共组件（异常、工具类等）
+├── common-api/ # API接口模块（Feign客户端）
+│ ├── pom.xml
+│ └── src/main/java/com/cloud/api/ # 服务间API接口
+├── service-gateway/ # 网关服务
+│ ├── pom.xml
+│ └── src/main/java/com/cloud/gateway/
+├── service-auth/ # 认证授权服务
+│ ├── pom.xml
+│ └── src/main/java/com/cloud/auth/
+├── service-user/ # 用户服务
+│ ├── pom.xml
+│ └── src/main/java/com/cloud/user/
+├── service-order/ # 订单服务
+│ ├── pom.xml
+│ └── src/main/java/com/cloud/order/
+├── service-product/ # 商品服务
+│ ├── pom.xml
+│ └── src/main/java/com/cloud/product/
+└── service-monitor/ # 监控服务
+├── pom.xml
+└── src/main/java/com/cloud/monitor/

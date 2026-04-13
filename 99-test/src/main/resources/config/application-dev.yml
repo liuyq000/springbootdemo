@@ -1,0 +1,7 @@
+server:
+  port: 8081
+
+demo:
+  hello:
+    prefix: hi
+    suffix: ok

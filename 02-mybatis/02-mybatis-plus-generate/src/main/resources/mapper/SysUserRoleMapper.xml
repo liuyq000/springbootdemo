@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.demo.database.mapper.SysUserRoleMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="org.demo.database.entity.SysUserRole">
+        <id column="id" property="id" />
+        <result column="uid" property="uid" />
+        <result column="rid" property="rid" />
+        <result column="is_del" property="isDel" />
+        <result column="version" property="version" />
+        <result column="create_no" property="createNo" />
+        <result column="create_name" property="createName" />
+        <result column="create_time" property="createTime" />
+        <result column="update_no" property="updateNo" />
+        <result column="update_name" property="updateName" />
+        <result column="update_time" property="updateTime" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, uid, rid, is_del, version, create_no, create_name, create_time, update_no, update_name, update_time
+    </sql>
+
+</mapper>

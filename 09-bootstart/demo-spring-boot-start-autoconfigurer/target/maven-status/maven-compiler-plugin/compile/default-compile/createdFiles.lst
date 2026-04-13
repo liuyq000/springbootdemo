@@ -1,0 +1,3 @@
+org\config\HelloServiceAutoConfiguration.class
+org\demo\HelloProperties.class
+org\demo\HelloService.class

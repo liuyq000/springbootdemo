@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>org.example</groupId>
+    <artifactId>06-shiro</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>2.7.18</version>
+        <relativePath/>
+    </parent>
+    <properties>
+        <java.version>1.8</java.version>
+        <encoding>UTF-8</encoding>
+    </properties>
+    <dependencies>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-devtools</artifactId>
+            <optional>true</optional>
+        </dependency>
+
+        <!--  MyBatis 是一个功能强大的“SQL映射器”，它让你专注于编写SQL，灵活控制数据库操作。
+        MyBatis-Plus 是在 MyBatis 的基础上，为了解决大量重复性劳动（尤其是单表的增删改查）而诞生的一套“增强工具包”。
+        它完全兼容 MyBatis，并在此基础上提供了开箱即用的功能，让你能更快地开发。
+        简单来说，MyBatis-Plus 遵循“只做增强，不做改变”的原则，
+        你可以在使用 MyBatis-Plus 的同时，随时使用 MyBatis 原生的手写 SQL 能力。-->
+
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-boot-starter</artifactId>
+            <version>3.5.2</version>
+        </dependency>
+        <dependency>
+            <groupId>mysql</groupId>
+            <artifactId>mysql-connector-java</artifactId>
+            <version>8.0.28</version>
+            <scope>runtime</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-thymeleaf</artifactId>
+        </dependency>
+
+        <!--
+        这个依赖 spring-session-data-redis 的作用非常明确：它是用来实现 Spring Session 的 Redis 存储方案的。
+        简单来说，它的作用是把用户的 Session（会话信息）从内存（Tomcat）挪到 Redis 里。
+        以下是它的核心用途、为什么要用它，以及它和 spring-boot-starter-data-redis 的区别：
+         核心用途：实现分布式 Session 共享
+        在单体应用中，Session 默认存储在 Tomcat 的内存里。
+        但在微服务或集群环境下（比如你有两个 Tomcat 节点），这就出问题了：
+        问题：用户第一次请求打到了节点 A，登录信息存在 A 的内存里。
+        第二次请求负载均衡到了节点 B，B 的内存里没有这个 Session，用户就被迫“掉线”了。
+        解决：引入 spring-session-data-redis。它让所有节点都把 Session 统一存到 Redis 里。
+        不管用户请求打到哪个节点，大家都去 Redis 里取 Session，从而实现登录状态共享。
+         工作原理
+        拦截请求：Spring Session 会通过一个过滤器（springSessionRepositoryFilter）拦截所有请求。
+        替换容器：它不再使用 HttpServletRequest.getSession() 的原生实现，而是使用基于 Redis 的实现。
+        读写 Redis：
+        当你调用 session.setAttribute("user", user) 时，数据会被序列化并存入 Redis。
+        当你调用 session.getAttribute("user") 时，数据会从 Redis 读取。-->
+        <dependency>
+            <groupId>org.springframework.session</groupId>
+            <artifactId>spring-session-data-redis</artifactId>
+        </dependency>
+
+        <!--springboot redis引用这个依赖 否则无法启动 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-redis</artifactId>
+        </dependency>
+
+     <!--   &lt;!&ndash; Apache Shiro 核心 &ndash;&gt;
+        <dependency>
+            <groupId>org.apache.shiro</groupId>
+            <artifactId>shiro-spring</artifactId>
+            <version>1.13.0</version> &lt;!&ndash; 使用最新稳定版 &ndash;&gt;
+        </dependency>
+-->
+
+        <dependency>
+            <groupId>org.apache.shiro</groupId>
+            <artifactId>shiro-spring-boot-web-starter</artifactId>
+            <version>1.10.0</version>
+        </dependency>
+    </dependencies>
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <fork>true</fork>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+
+</project>
